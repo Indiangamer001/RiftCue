@@ -1,0 +1,36 @@
+name: Verify RiftCue
+on:
+  push:
+    tags: ['v3.4.0']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test and package
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.85.1-x86_64-pc-windows-gnu --profile minimal
+          if ($LASTEXITCODE) { exit 1 }
+          $env:RUSTUP_TOOLCHAIN = '1.85.1-x86_64-pc-windows-gnu'
+          cargo test --release --locked
+          if ($LASTEXITCODE) { exit 1 }
+          ./build.ps1 -SkipInstaller
+      - uses: actions/attest@v4
+        if: github.ref == 'refs/tags/v3.4.0'
+        with:
+          subject-path: dist/RiftCue-3.4.0-portable.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RiftCue-3.4.0
+          path: |
+            dist/RiftCue-3.4.0-portable.zip
+            dist/BUILD-INFO.txt
+          if-no-files-found: error

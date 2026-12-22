@@ -1,0 +1,7 @@
+/target/
+/dist/
+config.json
+*.tmp
+*.bgra
+*.wav
+__pycache__/
