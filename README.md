@@ -6,7 +6,7 @@
 
 **[Download installer](https://github.com/Indiangamer001/RiftCue/releases/download/v3.4.0/RiftCue-3.4.0-setup.exe)** · **[Download portable ZIP](https://github.com/Indiangamer001/RiftCue/releases/download/v3.4.0/RiftCue-3.4.0-portable.zip)** · [SHA-256 checksums](https://github.com/Indiangamer001/RiftCue/releases/download/v3.4.0/RiftCue-3.4.0-SHA256.txt) · [Release notes](https://github.com/Indiangamer001/RiftCue/releases/tag/v3.4.0)
 
-Version 3.4.0 is an unsigned prerelease. Close older copies first. Run the installer, or extract the entire portable ZIP to a writable folder and open `RiftCue.exe`. Start with a low headphone volume. Live-match validation is still pending.
+[RiftCue 3.4.0](https://github.com/Indiangamer001/RiftCue/releases/latest) is available for Windows 11 x64. Both Windows builds are unsigned. Close older copies first. Run the installer, or extract the entire portable ZIP to a writable folder and open `RiftCue.exe`. Start with a low headphone volume. Live-match validation is still pending.
 
 ![RiftCue panel in Glacier with Balanced selected, capture off and the headphone output visible](docs/panel.png)
 
@@ -68,6 +68,6 @@ Settings are in config.json next to the portable executable or under %APPDATA%/R
 
 Use a fresh Windows checkout with Rust GNU x64, Python 3 and Inno Setup 6. Run cargo test --release --locked then .\build.ps1. Hardware, panel and timing tests are opt-in with cargo test --release --locked -- --include-ignored --test-threads=1. Run on a test PC with headphones and PUBG closed. Use cargo test --release --locked compare_profiles -- --nocapture for synthetic gain checks.
 
-The included workflow is designed to build a separate portable ZIP on a version tag. The prerelease downloads above were built locally. Test in a real replay before distribution. The bundled installer and portable app are unsigned.
+The included workflow is designed to build a separate portable ZIP on a version tag. The release downloads above were built locally. Test in a real replay before distribution. The bundled installer and portable app are unsigned.
 
 Independent project distributed under MIT. No affiliation with PUBG or third-party audio vendors.
